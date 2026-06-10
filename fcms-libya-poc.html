@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>منظومة النقد الأجنبي — مصرف ليبيا المركزي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --primary:#1a3f8f;
+  --primary-dark:#122d6b;
+  --primary-light:#e8f0fb;
+  --primary-mid:#d0e2f8;
+  --accent:#c9a84c;
+  --accent-light:#fdf6e3;
+  --success:#0a6644;
+  --success-light:#e2f5ee;
+  --danger:#9b2626;
+  --danger-light:#fceaea;
+  --warning:#8a6000;
+  --warning-light:#fef8e7;
+  --text:#1a1e2e;
+  --text-muted:#5a6075;
+  --text-hint:#9099b0;
+  --border:#e2e6f0;
+  --border-strong:#c8cedf;
+  --surface:#ffffff;
+  --surface-2:#f4f6fb;
+  --surface-3:#eef1f8;
+  --radius:10px;
+  --radius-lg:16px;
+  --shadow:0 2px 16px rgba(26,63,143,0.08);
+  --shadow-lg:0 8px 40px rgba(26,63,143,0.14);
+}
+body{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;background:var(--surface-2);color:var(--text);min-height:100vh;font-size:15px;line-height:1.6}
+
+/* ─── HEADER ─── */
+.top-bar{background:var(--primary);color:#fff;padding:0 2rem;height:56px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,0.18)}
+.top-bar-brand{display:flex;align-items:center;gap:12px}
+.top-bar-logo{width:36px;height:36px;background:#fff;border-radius:8px;display:flex;align-items:center;justify-content:center}
+.top-bar-logo img{width:28px;height:28px;object-fit:contain}
+.top-bar-logo-text{font-size:13px;font-weight:600;color:var(--primary);text-align:center;line-height:1.2}
+.top-bar h1{font-size:15px;font-weight:500;color:#fff}
+.top-bar-sub{font-size:12px;color:rgba(255,255,255,0.7)}
+.ssl-badge{display:flex;align-items:center;gap:5px;font-size:12px;color:rgba(255,255,255,0.85);background:rgba(255,255,255,0.12);padding:5px 12px;border-radius:20px;border:1px solid rgba(255,255,255,0.2)}
+.ssl-badge svg{width:13px;height:13px;fill:currentColor}
+
+/* ─── LAYOUT ─── */
+.page{display:none;min-height:calc(100vh - 56px);padding:2rem 1rem}
+.page.active{display:flex;align-items:flex-start;justify-content:center}
+.container{width:100%;max-width:520px}
+.container-wide{width:100%;max-width:900px}
+
+/* ─── CARDS ─── */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.75rem;box-shadow:var(--shadow)}
+.card+.card{margin-top:1rem}
+.card-header{display:flex;align-items:center;gap:10px;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid var(--border)}
+.card-icon{width:40px;height:40px;border-radius:10px;background:var(--primary-light);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.card-icon svg{width:20px;height:20px;stroke:var(--primary);fill:none;stroke-width:2}
+.card-title{font-size:16px;font-weight:600;color:var(--text)}
+.card-subtitle{font-size:13px;color:var(--text-muted)}
+
+/* ─── FORM ─── */
+.field{margin-bottom:1.1rem}
+.field label{display:block;font-size:13px;font-weight:500;color:var(--text-muted);margin-bottom:6px}
+.field input,.field select{width:100%;padding:10px 14px;border:1.5px solid var(--border);border-radius:var(--radius);font-size:15px;font-family:inherit;color:var(--text);background:var(--surface);transition:border-color .2s,box-shadow .2s;outline:none}
+.field input:focus,.field select:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(26,63,143,0.1)}
+.field input::placeholder{color:var(--text-hint)}
+.field-note{font-size:12px;color:var(--text-hint);margin-top:4px}
+
+/* ─── BUTTONS ─── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:var(--radius);font-size:15px;font-family:inherit;font-weight:500;cursor:pointer;transition:all .18s;border:none;width:100%}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-dark);transform:translateY(-1px);box-shadow:0 4px 16px rgba(26,63,143,0.25)}
+.btn-primary:active{transform:translateY(0)}
+.btn-outline{background:transparent;color:var(--primary);border:1.5px solid var(--primary)}
+.btn-outline:hover{background:var(--primary-light)}
+.btn-sm{padding:8px 14px;font-size:13px;width:auto}
+.btn-danger{background:var(--danger);color:#fff}
+.btn-danger:hover{background:#7a1e1e}
+
+/* ─── OTP ─── */
+.otp-grid{display:flex;gap:10px;justify-content:center;margin:1.25rem 0}
+.otp-grid input{width:52px;height:58px;text-align:center;font-size:22px;font-weight:600;border:2px solid var(--border);border-radius:var(--radius);font-family:inherit;color:var(--text);transition:border-color .2s;outline:none}
+.otp-grid input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(26,63,143,0.1)}
+.otp-grid input.filled{border-color:var(--primary);background:var(--primary-light);color:var(--primary)}
+
+/* ─── STEPS ─── */
+.steps{display:flex;align-items:center;gap:0;margin-bottom:2rem}
+.step-item{flex:1;display:flex;flex-direction:column;align-items:center;position:relative}
+.step-item:not(:last-child)::after{content:'';position:absolute;top:16px;left:0;width:50%;height:2px;background:var(--border-strong);z-index:0}
+.step-item:not(:last-child)::before{content:'';position:absolute;top:16px;right:0;width:50%;height:2px;background:var(--border-strong);z-index:0}
+.step-item.done:not(:last-child)::after,.step-item.done:not(:last-child)::before{background:var(--primary)}
+.step-circle{width:32px;height:32px;border-radius:50%;border:2px solid var(--border-strong);background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:var(--text-muted);z-index:1;position:relative}
+.step-item.done .step-circle{background:var(--primary);border-color:var(--primary);color:#fff}
+.step-item.active .step-circle{border-color:var(--primary);color:var(--primary)}
+.step-label{font-size:11px;color:var(--text-hint);margin-top:5px;text-align:center}
+.step-item.active .step-label,.step-item.done .step-label{color:var(--primary)}
+
+/* ─── ALERTS ─── */
+.alert{display:flex;align-items:flex-start;gap:10px;padding:12px 16px;border-radius:var(--radius);font-size:13px;margin-bottom:1rem}
+.alert svg{width:18px;height:18px;flex-shrink:0;margin-top:1px}
+.alert-info{background:var(--primary-light);color:var(--primary);border:1px solid var(--primary-mid)}
+.alert-info svg{stroke:var(--primary)}
+.alert-success{background:var(--success-light);color:var(--success);border:1px solid #b6e0d0}
+.alert-success svg{stroke:var(--success)}
+.alert-warning{background:var(--warning-light);color:var(--warning);border:1px solid #f0d98a}
+.alert-warning svg{stroke:var(--warning)}
+.alert-danger{background:var(--danger-light);color:var(--danger);border:1px solid #f0b8b8}
+.alert-danger svg{stroke:var(--danger)}
+
+/* ─── BADGES ─── */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:500}
+.badge-success{background:var(--success-light);color:var(--success)}
+.badge-warning{background:var(--warning-light);color:var(--warning)}
+.badge-danger{background:var(--danger-light);color:var(--danger)}
+.badge-info{background:var(--primary-light);color:var(--primary)}
+.badge-gold{background:var(--accent-light);color:#7a5a00}
+
+/* ─── DASHBOARD ─── */
+.dash-grid{display:grid;grid-template-columns:240px 1fr;gap:1.5rem;align-items:start}
+.sidebar{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem;box-shadow:var(--shadow)}
+.user-avatar{width:60px;height:60px;border-radius:50%;background:var(--primary);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:600;color:#fff;margin:0 auto 1rem}
+.user-name{font-size:15px;font-weight:600;text-align:center;margin-bottom:2px}
+.user-id{font-size:12px;color:var(--text-muted);text-align:center;margin-bottom:1rem}
+.nav-menu{display:flex;flex-direction:column;gap:2px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;cursor:pointer;font-size:14px;color:var(--text-muted);transition:all .15s;border:none;background:none;width:100%;text-align:right;font-family:inherit}
+.nav-item svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;flex-shrink:0}
+.nav-item:hover{background:var(--surface-2);color:var(--text)}
+.nav-item.active{background:var(--primary-light);color:var(--primary);font-weight:500}
+.nav-divider{height:1px;background:var(--border);margin:8px 0}
+
+/* ─── STATS ─── */
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:1.5rem}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem;box-shadow:var(--shadow)}
+.stat-label{font-size:12px;color:var(--text-muted);margin-bottom:6px}
+.stat-value{font-size:26px;font-weight:600;color:var(--primary)}
+.stat-sub{font-size:12px;color:var(--text-hint);margin-top:4px}
+.progress-bar{height:8px;background:var(--surface-3);border-radius:4px;overflow:hidden;margin:1rem 0 0.5rem}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--primary),#3a6fd8);border-radius:4px;transition:width .6s ease}
+
+/* ─── TABLE ─── */
+.data-table{width:100%;border-collapse:collapse}
+.data-table th{text-align:right;font-size:12px;font-weight:600;color:var(--text-muted);padding:10px 16px;background:var(--surface-3);border-bottom:1px solid var(--border)}
+.data-table td{padding:12px 16px;border-bottom:1px solid var(--border);font-size:14px;vertical-align:middle}
+.data-table tr:last-child td{border-bottom:none}
+.data-table tr:hover td{background:var(--surface-2)}
+
+/* ─── SECURITY ─── */
+.sec-item{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--border)}
+.sec-item:last-child{border-bottom:none}
+.sec-info{display:flex;align-items:center;gap:12px}
+.sec-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sec-icon-green{background:var(--success-light)}
+.sec-icon-green svg{stroke:var(--success)}
+.sec-icon-blue{background:var(--primary-light)}
+.sec-icon-blue svg{stroke:var(--primary)}
+.sec-icon-gold{background:var(--accent-light)}
+.sec-icon-gold svg{stroke:#7a5a00}
+.sec-icon svg{width:18px;height:18px;fill:none;stroke-width:2}
+.sec-name{font-size:14px;font-weight:500}
+.sec-desc{font-size:12px;color:var(--text-muted);margin-top:2px}
+.toggle{width:44px;height:24px;background:var(--success);border-radius:12px;position:relative;cursor:pointer;flex-shrink:0;border:none}
+.toggle::after{content:'';width:18px;height:18px;background:#fff;border-radius:50%;position:absolute;top:3px;right:3px;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,0.2)}
+
+/* ─── SESSION TIMER ─── */
+.session-bar{background:var(--primary-dark);color:rgba(255,255,255,0.85);font-size:12px;padding:5px 2rem;display:flex;align-items:center;justify-content:space-between}
+.session-bar span{display:flex;align-items:center;gap:6px}
+.session-bar svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2}
+
+/* ─── FOOTER ─── */
+.footer{background:var(--primary-dark);color:rgba(255,255,255,0.6);text-align:center;padding:1.5rem;font-size:12px;margin-top:3rem}
+.footer strong{color:rgba(255,255,255,0.9)}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:700px){
+  .dash-grid{grid-template-columns:1fr}
+  .sidebar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .nav-menu{flex-direction:row;flex-wrap:wrap}
+  .nav-item{padding:7px 10px;font-size:13px}
+  .stats-row{grid-template-columns:repeat(2,1fr)}
+  .top-bar{padding:0 1rem}
+  .page{padding:1rem 0.75rem}
+}
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.card,.stat-card{animation:fadeIn .3s ease both}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.shake{animation:shake .4s ease}
+
+/* ─── TABS ─── */
+.tab-bar{display:flex;background:var(--surface-3);border-radius:var(--radius);padding:4px;gap:3px;margin-bottom:1.5rem;border:1px solid var(--border)}
+.tab-btn{flex:1;padding:8px;border:none;background:transparent;border-radius:7px;font-size:13px;font-family:inherit;font-weight:500;cursor:pointer;color:var(--text-muted);transition:all .15s}
+.tab-btn.active{background:var(--surface);color:var(--primary);box-shadow:0 1px 4px rgba(0,0,0,0.1)}
+.tab-pane{display:none}
+.tab-pane.active{display:block}
+
+/* ─── MODAL ─── */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:999;align-items:center;justify-content:center;padding:1rem}
+.modal-overlay.open{display:flex}
+.modal{background:var(--surface);border-radius:var(--radius-lg);padding:2rem;max-width:440px;width:100%;box-shadow:var(--shadow-lg);animation:fadeIn .25s ease}
+.modal h3{font-size:17px;font-weight:600;margin-bottom:0.5rem}
+.modal p{font-size:14px;color:var(--text-muted);margin-bottom:1.5rem}
+.modal-actions{display:flex;gap:10px}
+.modal-actions .btn{flex:1}
+
+/* ─── LOADING ─── */
+.spinner{width:20px;height:20px;border:2px solid rgba(255,255,255,0.3);border-top:2px solid #fff;border-radius:50%;animation:spin .7s linear infinite;display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <div class="top-bar-brand">
+    <div class="top-bar-logo"><div class="top-bar-logo-text" style="font-size:9px;font-weight:700;color:var(--primary)">CBL<br>ليبيا</div></div>
+    <div>
+      <div class="top-bar h1" style="font-size:14px;font-weight:600;color:#fff">منظومة النقد الأجنبي</div>
+      <div class="top-bar-sub">مصرف ليبيا المركزي — الإصدار 2.0</div>
+    </div>
+  </div>
+  <div class="ssl-badge">
+    <svg viewBox="0 0 24 24"><path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.25C17.25 22.15 21 17.25 21 12V7L12 2z"/></svg>
+    TLS 1.3 — آمن
+  </div>
+</div>
+
+<!-- SESSION BAR (hidden until login) -->
+<div class="session-bar" id="session-bar" style="display:none">
+  <span>
+    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+    انتهاء الجلسة خلال: <strong id="session-timer">09:59</strong>
+  </span>
+  <span id="session-user">محمد المنتصر — 123456789</span>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE 1: LOGIN
+══════════════════════════════════════════ -->
+<div class="page active" id="p-login">
+<div class="container">
+
+  <div style="text-align:center;margin-bottom:2rem">
+    <div style="width:70px;height:70px;background:var(--primary);border-radius:18px;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;box-shadow:0 4px 20px rgba(26,63,143,0.3)">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+    </div>
+    <h2 style="font-size:22px;font-weight:600;color:var(--text)">تسجيل الدخول</h2>
+    <p style="color:var(--text-muted);font-size:14px;margin-top:4px">منظومة حجز العملة الأجنبية للأغراض الشخصية</p>
+  </div>
+
+  <div class="steps">
+    <div class="step-item active" id="step1">
+      <div class="step-circle">1</div>
+      <div class="step-label">التحقق من الهوية</div>
+    </div>
+    <div class="step-item" id="step2">
+      <div class="step-circle">2</div>
+      <div class="step-label">رمز OTP</div>
+    </div>
+    <div class="step-item" id="step3">
+      <div class="step-circle">3</div>
+      <div class="step-label">الدخول</div>
+    </div>
+  </div>
+
+  <div class="alert alert-info">
+    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    <span>يتطلب التسجيل رقماً وطنياً سارياً وحساباً مصرفياً نشطاً ورقم هاتف مرتبطاً بالرقم الوطني.</span>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </div>
+      <div>
+        <div class="card-title">بيانات المواطن</div>
+        <div class="card-subtitle">أدخل بياناتك الرسمية</div>
+      </div>
+    </div>
+    <div class="field">
+      <label>الرقم الوطني</label>
+      <input type="text" id="inp-nid" placeholder="مثال: 119850001234" maxlength="12" inputmode="numeric"/>
+      <div class="field-note">12 خانة — مطابق للبطاقة الوطنية</div>
+    </div>
+    <div class="field">
+      <label>رقم الهاتف المرتبط بالرقم الوطني</label>
+      <input type="tel" id="inp-phone" placeholder="09XXXXXXXX" maxlength="10" inputmode="numeric"/>
+      <div class="field-note">يجب أن يكون مسجلاً باسمك لدى مدار أو ليبيانا</div>
+    </div>
+    <div class="field">
+      <label>الرقم الدولي للحساب المصرفي (IBAN)</label>
+      <input type="text" id="inp-iban" placeholder="LY12 3456 0000 0000 0000 0000" style="direction:ltr;text-align:left"/>
+      <div class="field-note">ابدأ بـ LY — الحساب يجب أن يكون نشطاً</div>
+    </div>
+    <button class="btn btn-primary" id="btn-login" onclick="doLogin()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+      إرسال رمز التحقق
+    </button>
+  </div>
+
+  <div style="display:flex;align-items:center;gap:8px;justify-content:center;margin-top:1rem;font-size:12px;color:var(--text-hint)">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+    AES-256 — تشفير كامل — لا تُحفظ بياناتك محلياً
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE 2: OTP
+══════════════════════════════════════════ -->
+<div class="page" id="p-otp">
+<div class="container">
+
+  <div style="text-align:center;margin-bottom:2rem">
+    <div style="width:70px;height:70px;background:var(--primary-light);border:2px solid var(--primary);border-radius:18px;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8 9a16 16 0 0 0 7 7l.86-.86a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    </div>
+    <h2 style="font-size:22px;font-weight:600;color:var(--text)">التحقق برمز OTP</h2>
+    <p style="color:var(--text-muted);font-size:14px;margin-top:4px">تم إرسال رمز إلى <strong id="otp-phone-display"></strong></p>
+  </div>
+
+  <div class="steps">
+    <div class="step-item done" id="s1-otp"><div class="step-circle">✓</div><div class="step-label">التحقق من الهوية</div></div>
+    <div class="step-item active" id="s2-otp"><div class="step-circle">2</div><div class="step-label">رمز OTP</div></div>
+    <div class="step-item" id="s3-otp"><div class="step-circle">3</div><div class="step-label">الدخول</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.25C17.25 22.15 21 17.25 21 12V7L12 2z"/></svg>
+      </div>
+      <div>
+        <div class="card-title">رمز التحقق المؤقت</div>
+        <div class="card-subtitle">صالح لمدة 5 دقائق فقط — لكل جلسة رمز مختلف</div>
+      </div>
+    </div>
+
+    <div class="otp-grid" id="otp-grid">
+      <input type="text" maxlength="1" inputmode="numeric" class="otp-inp" onkeyup="otpKey(this,0)" onfocus="this.select()"/>
+      <input type="text" maxlength="1" inputmode="numeric" class="otp-inp" onkeyup="otpKey(this,1)" onfocus="this.select()"/>
+      <input type="text" maxlength="1" inputmode="numeric" class="otp-inp" onkeyup="otpKey(this,2)" onfocus="this.select()"/>
+      <input type="text" maxlength="1" inputmode="numeric" class="otp-inp" onkeyup="otpKey(this,3)" onfocus="this.select()"/>
+      <input type="text" maxlength="1" inputmode="numeric" class="otp-inp" onkeyup="otpKey(this,4)" onfocus="this.select()"/>
+      <input type="text" maxlength="1" inputmode="numeric" class="otp-inp" onkeyup="otpKey(this,5)" onfocus="this.select()"/>
+    </div>
+
+    <div style="text-align:center;margin-bottom:1.25rem">
+      <span style="font-size:13px;color:var(--text-muted)">لم يصلك الرمز؟ </span>
+      <span id="resend-btn" style="font-size:13px;color:var(--text-hint)">إعادة الإرسال بعد <strong id="resend-count">00:30</strong></span>
+    </div>
+
+    <button class="btn btn-primary" onclick="doOtp()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+      تأكيد الرمز والدخول
+    </button>
+    <button class="btn btn-outline" onclick="showPage('p-login')" style="margin-top:8px">رجوع</button>
+  </div>
+
+  <div class="alert alert-warning" style="margin-top:1rem">
+    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    <span>تحذير: مصرف ليبيا المركزي لن يطلب منك الرمز أبداً. لا تشاركه مع أحد.</span>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE 3: DASHBOARD
+══════════════════════════════════════════ -->
+<div class="page" id="p-dash">
+<div class="container-wide">
+
+  <div class="dash-grid">
+    <!-- SIDEBAR -->
+    <div>
+      <div class="sidebar">
+        <div class="user-avatar">م م</div>
+        <div class="user-name">محمد المنتصر</div>
+        <div class="user-id">الرقم الوطني: 119850001234</div>
+        <div style="text-align:center;margin-bottom:1rem"><span class="badge badge-success">✓ موثق</span></div>
+        <div class="nav-divider"></div>
+        <div class="nav-menu">
+          <button class="nav-item active" onclick="showTab('tab-home',this)">
+            <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            الرئيسية
+          </button>
+          <button class="nav-item" onclick="showTab('tab-new',this)">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+            طلب جديد
+          </button>
+          <button class="nav-item" onclick="showTab('tab-history',this)">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            سجل الطلبات
+          </button>
+          <button class="nav-item" onclick="showTab('tab-security',this)">
+            <svg viewBox="0 0 24 24"><path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.25C17.25 22.15 21 17.25 21 12V7L12 2z"/></svg>
+            الأمان والخصوصية
+          </button>
+          <div class="nav-divider"></div>
+          <button class="nav-item" onclick="doLogout()" style="color:var(--danger)">
+            <svg viewBox="0 0 24 24" stroke="var(--danger)"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            تسجيل الخروج
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div>
+
+      <!-- TAB: HOME -->
+      <div class="tab-pane active" id="tab-home">
+        <div class="alert alert-success">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.25C17.25 22.15 21 17.25 21 12V7L12 2z"/></svg>
+          <span>مرحباً، تم التحقق من هويتك بنجاح — جلستك مشفرة ومحمية</span>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="stat-label">المخصص السنوي</div>
+            <div class="stat-value">4,000$</div>
+            <div class="stat-sub">السنة المالية 2026</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">المستخدم حتى الآن</div>
+            <div class="stat-value" style="color:var(--warning)">1,600$</div>
+            <div class="stat-sub">3 طلبات منفذة</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">المتبقي</div>
+            <div class="stat-value" style="color:var(--success)">2,400$</div>
+            <div class="stat-sub">متاح للطلب الآن</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+            <span style="font-size:14px;font-weight:500">استخدام المخصص السنوي</span>
+            <span style="font-size:13px;color:var(--text-muted)">40%</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" style="width:40%"></div></div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-hint)">
+            <span>0$</span><span>2,000$ مستخدم</span><span>4,000$ الحد الأقصى</span>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:1rem">
+          <div class="card-header">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <div>
+              <div class="card-title">آخر نشاط</div>
+              <div class="card-subtitle">آخر 3 عمليات</div>
+            </div>
+          </div>
+          <table class="data-table">
+            <thead><tr><th>النوع</th><th>المبلغ</th><th>التاريخ</th><th>الحالة</th></tr></thead>
+            <tbody>
+              <tr><td>حوالة خارجية</td><td>800$</td><td>10 يونيو 2026</td><td><span class="badge badge-success">مكتمل</span></td></tr>
+              <tr><td>بطاقة دفع إلكتروني</td><td>500$</td><td>2 أبريل 2026</td><td><span class="badge badge-success">مكتمل</span></td></tr>
+              <tr><td>طلب سفر</td><td>300$</td><td>15 يناير 2026</td><td><span class="badge badge-warning">قيد المراجعة</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB: NEW REQUEST -->
+      <div class="tab-pane" id="tab-new">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+            </div>
+            <div>
+              <div class="card-title">تقديم طلب نقد أجنبي</div>
+              <div class="card-subtitle">المتبقي من مخصصك: <strong style="color:var(--success)">2,400$</strong></div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>الغرض من الطلب</label>
+            <select id="req-purpose">
+              <option value="">— اختر الغرض —</option>
+              <option>سفر شخصي</option>
+              <option>علاج طبي في الخارج</option>
+              <option>دراسة في الخارج</option>
+              <option>تجارة إلكترونية</option>
+              <option>تحويل لذوي خارج ليبيا</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>نوع الخدمة</label>
+            <select id="req-type">
+              <option value="">— اختر نوع الخدمة —</option>
+              <option>حوالة خارجية (MoneyGram / Western Union)</option>
+              <option>بطاقة دفع إلكتروني (Prepaid Card)</option>
+              <option>تحويل مصرفي دولي (SWIFT)</option>
+              <option>اعتماد مستندي</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>المبلغ المطلوب (بالدولار)</label>
+            <input type="number" id="req-amount" placeholder="أقصى 2,400$" min="50" max="2400" step="50"/>
+            <div class="field-note">الحد الأدنى 50$ — الحد الأقصى المتاح 2,400$</div>
+          </div>
+          <div class="field">
+            <label>المصرف المنفذ</label>
+            <select id="req-bank">
+              <option value="">— اختر المصرف —</option>
+              <option>مصرف التجارة والتنمية</option>
+              <option>مصرف الجمهورية</option>
+              <option>مصرف الوحدة</option>
+              <option>مصرف الأمة</option>
+              <option>مصرف الشمال أفريقيا</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>ملاحظات إضافية (اختياري)</label>
+            <input type="text" placeholder="أي تفاصيل إضافية..."/>
+          </div>
+
+          <button class="btn btn-primary" onclick="submitRequest()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            تقديم الطلب
+          </button>
+        </div>
+
+        <div class="alert alert-info" style="margin-top:1rem">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span>يتم مراجعة الطلبات خلال 24-48 ساعة عمل. ستتلقى رسالة SMS عند البت في طلبك.</span>
+        </div>
+      </div>
+
+      <!-- TAB: HISTORY -->
+      <div class="tab-pane" id="tab-history">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </div>
+            <div>
+              <div class="card-title">سجل جميع الطلبات</div>
+              <div class="card-subtitle">العام المالي 2026</div>
+            </div>
+          </div>
+          <table class="data-table">
+            <thead><tr><th>رقم الطلب</th><th>النوع</th><th>الغرض</th><th>المبلغ</th><th>التاريخ</th><th>الحالة</th></tr></thead>
+            <tbody>
+              <tr>
+                <td style="font-size:12px;color:var(--text-muted)">LY-2026-08841</td>
+                <td>حوالة خارجية</td><td>سفر</td><td>800$</td><td>10/06/2026</td>
+                <td><span class="badge badge-success">مكتمل</span></td>
+              </tr>
+              <tr>
+                <td style="font-size:12px;color:var(--text-muted)">LY-2026-05512</td>
+                <td>بطاقة دفع</td><td>تجارة إلكتروني</td><td>500$</td><td>02/04/2026</td>
+                <td><span class="badge badge-success">مكتمل</span></td>
+              </tr>
+              <tr>
+                <td style="font-size:12px;color:var(--text-muted)">LY-2026-01203</td>
+                <td>تحويل SWIFT</td><td>دراسة</td><td>300$</td><td>15/01/2026</td>
+                <td><span class="badge badge-warning">قيد المراجعة</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB: SECURITY -->
+      <div class="tab-pane" id="tab-security">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.25C17.25 22.15 21 17.25 21 12V7L12 2z"/></svg>
+            </div>
+            <div>
+              <div class="card-title">إعدادات الأمان والخصوصية</div>
+              <div class="card-subtitle">مستوى الحماية: <span class="badge badge-success">عالٍ جداً</span></div>
+            </div>
+          </div>
+
+          <div class="sec-item">
+            <div class="sec-info">
+              <div class="sec-icon sec-icon-green"><svg viewBox="0 0 24 24"><path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.25C17.25 22.15 21 17.25 21 12V7L12 2z"/></svg></div>
+              <div>
+                <div class="sec-name">التحقق بخطوتين (2FA)</div>
+                <div class="sec-desc">رمز OTP عبر SMS لكل جلسة دخول</div>
+              </div>
+            </div>
+            <div><span class="badge badge-success">مفعّل</span></div>
+          </div>
+
+          <div class="sec-item">
+            <div class="sec-info">
+              <div class="sec-icon sec-icon-green"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+              <div>
+                <div class="sec-name">تشفير الاتصال TLS 1.3</div>
+                <div class="sec-desc">أحدث معيار تشفير — مقاوم للهجمات الحديثة</div>
+              </div>
+            </div>
+            <div><span class="badge badge-success">نشط</span></div>
+          </div>
+
+          <div class="sec-item">
+            <div class="sec-info">
+              <div class="sec-icon sec-icon-green"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+              <div>
+                <div class="sec-name">تشفير قاعدة البيانات AES-256</div>
+                <div class="sec-desc">جميع البيانات مشفرة في حالة السكون والنقل</div>
+              </div>
+            </div>
+            <div><span class="badge badge-success">نشط</span></div>
+          </div>
+
+          <div class="sec-item">
+            <div class="sec-info">
+              <div class="sec-icon sec-icon-blue"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+              <div>
+                <div class="sec-name">انتهاء الجلسة تلقائياً</div>
+                <div class="sec-desc">الخروج بعد 10 دقائق من عدم النشاط</div>
+              </div>
+            </div>
+            <div><span class="badge badge-info">10 دقائق</span></div>
+          </div>
+
+          <div class="sec-item">
+            <div class="sec-info">
+              <div class="sec-icon sec-icon-blue"><svg viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg></div>
+              <div>
+                <div class="sec-name">سجل الدخول الكامل (Audit Log)</div>
+                <div class="sec-desc">توثيق كل عملية دخول مع IP والوقت</div>
+              </div>
+            </div>
+            <div><span class="badge badge-info">مفعّل</span></div>
+          </div>
+
+          <div class="sec-item">
+            <div class="sec-info">
+              <div class="sec-icon sec-icon-gold"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+              <div>
+                <div class="sec-name">الحماية من هجمات Brute Force</div>
+                <div class="sec-desc">إيقاف الحساب بعد 5 محاولات فاشلة</div>
+              </div>
+            </div>
+            <div><span class="badge badge-gold">نشط</span></div>
+          </div>
+
+          <div class="sec-item">
+            <div class="sec-info">
+              <div class="sec-icon sec-icon-gold"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+              <div>
+                <div class="sec-name">تنبيهات فورية عبر SMS</div>
+                <div class="sec-desc">إشعار لكل طلب أو دخول جديد</div>
+              </div>
+            </div>
+            <button class="toggle" aria-label="تفعيل التنبيهات"></button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:1rem">
+          <div class="card-header">
+            <div class="card-icon" style="background:var(--danger-light)">
+              <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--danger)"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </div>
+            <div>
+              <div class="card-title">منطقة الخطر</div>
+              <div class="card-subtitle">إجراءات لا يمكن التراجع عنها</div>
+            </div>
+          </div>
+          <button class="btn btn-danger btn-sm" style="width:auto" onclick="document.getElementById('modal-freeze').classList.add('open')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            تجميد الحساب مؤقتاً
+          </button>
+        </div>
+      </div>
+
+    </div><!-- end main -->
+  </div><!-- end dash-grid -->
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     MODAL: FREEZE ACCOUNT
+══════════════════════════════════════════ -->
+<div class="modal-overlay" id="modal-freeze">
+  <div class="modal">
+    <h3>تجميد الحساب مؤقتاً؟</h3>
+    <p>سيتم إيقاف جميع الطلبات والمعاملات حتى تقوم برفع الحظر. يمكنك فعل ذلك من خلال زيارة أقرب مصرف.</p>
+    <div class="modal-actions">
+      <button class="btn btn-danger" onclick="document.getElementById('modal-freeze').classList.remove('open')">نعم، جمّد الحساب</button>
+      <button class="btn btn-outline" onclick="document.getElementById('modal-freeze').classList.remove('open')">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     MODAL: REQUEST SUCCESS
+══════════════════════════════════════════ -->
+<div class="modal-overlay" id="modal-success">
+  <div class="modal" style="text-align:center">
+    <div style="width:60px;height:60px;background:var(--success-light);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <h3>تم تقديم الطلب بنجاح</h3>
+    <p>رقم المرجع: <strong id="req-ref"></strong><br/>ستتلقى رسالة SMS عند البت في طلبك خلال 48 ساعة.</p>
+    <button class="btn btn-primary" onclick="document.getElementById('modal-success').classList.remove('open');showTab('tab-history',null)">عرض الطلبات</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer" id="main-footer" style="display:none">
+  <strong>مصرف ليبيا المركزي</strong> — منظومة النقد الأجنبي الإصدار 2.0<br/>
+  جميع الاتصالات مشفرة | ISO 27001 | OWASP Top 10 | بيانات لا تُباع ولا تُشارك
+</div>
+
+<script>
+// ─── STATE ───
+let sessionInterval, resendInterval, sessionSeconds = 600, resendSeconds = 30;
+
+// ─── PAGE NAV ───
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// ─── LOGIN ───
+function doLogin() {
+  const nid = document.getElementById('inp-nid').value.trim();
+  const phone = document.getElementById('inp-phone').value.trim();
+  const iban = document.getElementById('inp-iban').value.trim();
+  if (!nid || nid.length < 6) { shake('inp-nid'); return alert('يرجى إدخال الرقم الوطني صحيحاً'); }
+  if (!phone || phone.length < 9) { shake('inp-phone'); return alert('يرجى إدخال رقم الهاتف صحيحاً'); }
+  if (!iban) { shake('inp-iban'); return alert('يرجى إدخال رقم IBAN'); }
+  document.getElementById('otp-phone-display').textContent = phone.replace(/(\d{3})(\d{3})(\d{4})/, '$1 $2 $3');
+  const btn = document.getElementById('btn-login');
+  btn.innerHTML = '<span class="spinner"></span> جارٍ التحقق...';
+  btn.disabled = true;
+  setTimeout(() => {
+    btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg> إرسال رمز التحقق';
+    btn.disabled = false;
+    showPage('p-otp');
+    startResend();
+  }, 1800);
+}
+
+// ─── OTP ───
+function otpKey(el, idx) {
+  const inputs = document.querySelectorAll('.otp-inp');
+  if (el.value) {
+    el.classList.add('filled');
+    if (idx < 5) inputs[idx+1].focus();
+  } else {
+    el.classList.remove('filled');
+    if (idx > 0) inputs[idx-1].focus();
+  }
+}
+
+function doOtp() {
+  const inputs = document.querySelectorAll('.otp-inp');
+  const val = Array.from(inputs).map(i => i.value).join('');
+  if (val.length < 6) { document.getElementById('otp-grid').classList.add('shake'); setTimeout(()=>document.getElementById('otp-grid').classList.remove('shake'),500); return alert('أدخل الرمز كاملاً'); }
+  showPage('p-dash');
+  document.getElementById('session-bar').style.display = 'flex';
+  document.getElementById('main-footer').style.display = 'block';
+  startSession();
+}
+
+// ─── DASHBOARD TABS ───
+function showTab(id, btn) {
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (btn) {
+    document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+}
+
+// ─── SUBMIT REQUEST ───
+function submitRequest() {
+  const purpose = document.getElementById('req-purpose').value;
+  const type = document.getElementById('req-type').value;
+  const amount = document.getElementById('req-amount').value;
+  const bank = document.getElementById('req-bank').value;
+  if (!purpose || !type || !amount || !bank) return alert('يرجى تعبئة جميع الحقول المطلوبة');
+  if (parseFloat(amount) > 2400) return alert('المبلغ يتجاوز المتبقي من مخصصك (2,400$)');
+  const ref = 'LY-2026-' + Math.floor(10000 + Math.random()*90000);
+  document.getElementById('req-ref').textContent = ref;
+  document.getElementById('modal-success').classList.add('open');
+}
+
+// ─── SESSION TIMER ───
+function startSession() {
+  sessionSeconds = 600;
+  clearInterval(sessionInterval);
+  sessionInterval = setInterval(() => {
+    sessionSeconds--;
+    const m = String(Math.floor(sessionSeconds/60)).padStart(2,'0');
+    const s = String(sessionSeconds%60).padStart(2,'0');
+    document.getElementById('session-timer').textContent = m+':'+s;
+    if (sessionSeconds <= 0) { clearInterval(sessionInterval); doLogout(); }
+  }, 1000);
+}
+
+// ─── RESEND TIMER ───
+function startResend() {
+  resendSeconds = 30;
+  clearInterval(resendInterval);
+  resendInterval = setInterval(() => {
+    resendSeconds--;
+    const m = String(Math.floor(resendSeconds/60)).padStart(2,'0');
+    const s = String(resendSeconds%60).padStart(2,'0');
+    document.getElementById('resend-count').textContent = m+':'+s;
+    if (resendSeconds <= 0) {
+      clearInterval(resendInterval);
+      document.getElementById('resend-btn').innerHTML = '<span style="color:var(--primary);cursor:pointer" onclick="startResend();this.parentElement.innerHTML=\'إعادة الإرسال بعد <strong id=resend-count>00:30</strong>\'">إعادة إرسال الرمز</span>';
+    }
+  }, 1000);
+}
+
+// ─── LOGOUT ───
+function doLogout() {
+  clearInterval(sessionInterval);
+  clearInterval(resendInterval);
+  document.getElementById('session-bar').style.display = 'none';
+  document.getElementById('main-footer').style.display = 'none';
+  document.querySelectorAll('.otp-inp').forEach(i => { i.value=''; i.classList.remove('filled'); });
+  document.getElementById('inp-nid').value='';
+  document.getElementById('inp-phone').value='';
+  document.getElementById('inp-iban').value='';
+  showPage('p-login');
+}
+
+// ─── SHAKE ───
+function shake(id) {
+  const el = document.getElementById(id);
+  el.classList.add('shake');
+  setTimeout(()=>el.classList.remove('shake'),500);
+}
+</script>
+</body>
+</html>
